@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veai · Анкета первого входа</title>
+  <meta name="description" content="Онбординг Veai — анкета первого входа: согласия, способ использования, роль и основной стек." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="form-title">
+      <header class="card__header">
+        <div class="brand">
+          <span class="brand__mark">V</span>
+          <span class="brand__name">Veai</span>
+        </div>
+        <h1 id="form-title" class="card__title">Добро пожаловать в Veai</h1>
+        <p class="card__subtitle">
+          Пара вопросов перед первым запуском — это поможет настроить продукт под ваши задачи.
+        </p>
+      </header>
+
+      <form id="onboarding-form" class="form" novalidate>
+        <!-- Шаг 1. Согласия -->
+        <fieldset class="form__group">
+          <legend class="form__legend">Согласия</legend>
+
+          <label class="check">
+            <input type="checkbox" name="consent_data" required />
+            <span class="check__box" aria-hidden="true"></span>
+            <span class="check__label">
+              Согласие на обработку персональных данных
+              <span class="req">обязательно</span>
+            </span>
+          </label>
+
+          <label class="check">
+            <input type="checkbox" name="consent_marketing" />
+            <span class="check__box" aria-hidden="true"></span>
+            <span class="check__label">
+              Согласие на рассылку маркетинговых и технических материалов
+            </span>
+          </label>
+        </fieldset>
+
+        <!-- Шаг 2. Способ использования -->
+        <fieldset class="form__group">
+          <legend class="form__legend">Как вы планируете использовать Veai?</legend>
+
+          <label class="radio">
+            <input type="radio" name="usage" value="individual" required />
+            <span class="radio__dot" aria-hidden="true"></span>
+            <span class="radio__label">Как физическое лицо (личные проекты)</span>
+          </label>
+
+          <label class="radio">
+            <input type="radio" name="usage" value="company" required />
+            <span class="radio__dot" aria-hidden="true"></span>
+            <span class="radio__label">От лица компании</span>
+          </label>
+
+          <!-- Подпункт появляется при выборе «От лица компании» -->
+          <div class="subfield" id="company-size" hidden>
+            <label class="field__label" for="company-size-select">
+              Размер компании (разработчиков)
+            </label>
+            <select id="company-size-select" name="company_size" class="select">
+              <option value="" disabled selected>Выберите вариант</option>
+              <option value="10-50">10–50</option>
+              <option value="50-100">50–100</option>
+              <option value="100-200">100–200</option>
+              <option value="200+">более 200</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <!-- Шаг 3. Роль -->
+        <fieldset class="form__group">
+          <legend class="form__legend">Ваша роль?</legend>
+          <div class="grid">
+            <label class="radio">
+              <input type="radio" name="role" value="developer" required />
+              <span class="radio__dot" aria-hidden="true"></span>
+              <span class="radio__label">Разработчик / инженер</span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="role" value="teamlead" />
+              <span class="radio__dot" aria-hidden="true"></span>
+              <span class="radio__label">Тимлид / Team Lead</span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="role" value="pm" />
+              <span class="radio__dot" aria-hidden="true"></span>
+              <span class="radio__label">PM / владелец продукта</span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="role" value="qa" />
+              <span class="radio__dot" aria-hidden="true"></span>
+              <span class="radio__label">QA / Тестировщик</span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="role" value="cto" />
+              <span class="radio__dot" aria-hidden="true"></span>
+              <span class="radio__label">CTO</span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="role" value="marketing" />
+              <span class="radio__dot" aria-hidden="true"></span>
+              <span class="radio__label">Маркетинг / другое подразделение</span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="role" value="other" />
+              <span class="radio__dot" aria-hidden="true"></span>
+              <span class="radio__label">Другое</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Шаг 4. Стек -->
+        <fieldset class="form__group">
+          <legend class="form__legend">
+            Основной стек / технология?
+            <span class="legend__hint">можно выбрать несколько</span>
+          </legend>
+          <div class="grid">
+            <label class="check"><input type="checkbox" name="stack" value="java" /><span class="check__box" aria-hidden="true"></span><span class="check__label">Java</span></label>
+            <label class="check"><input type="checkbox" name="stack" value="kotlin" /><span class="check__box" aria-hidden="true"></span><span class="check__label">Kotlin</span></label>
+            <label class="check"><input type="checkbox" name="stack" value="python" /><span class="check__box" aria-hidden="true"></span><span class="check__label">Python</span></label>
+            <label class="check"><input type="checkbox" name="stack" value="js-ts" /><span class="check__box" aria-hidden="true"></span><span class="check__label">JavaScript / TypeScript</span></label>
+            <label class="check"><input type="checkbox" name="stack" value="go" /><span class="check__box" aria-hidden="true"></span><span class="check__label">Go</span></label>
+            <label class="check"><input type="checkbox" name="stack" value="csharp" /><span class="check__box" aria-hidden="true"></span><span class="check__label">C# / .NET</span></label>
+            <label class="check"><input type="checkbox" name="stack" value="cpp" /><span class="check__box" aria-hidden="true"></span><span class="check__label">C / C++</span></label>
+            <label class="check"><input type="checkbox" name="stack" value="php" /><span class="check__box" aria-hidden="true"></span><span class="check__label">PHP</span></label>
+            <label class="check"><input type="checkbox" name="stack" value="other" /><span class="check__box" aria-hidden="true"></span><span class="check__label">Другое</span></label>
+          </div>
+        </fieldset>
+
+        <footer class="form__footer">
+          <button type="submit" class="btn">Начать работу с Veai</button>
+          <p class="form__note">Нажимая кнопку, вы подтверждаете выбранные согласия.</p>
+        </footer>
+      </form>
+
+      <!-- Экран благодарности -->
+      <div id="success" class="success" hidden>
+        <div class="success__icon" aria-hidden="true">✓</div>
+        <h2 class="success__title">Готово!</h2>
+        <p class="success__text">Спасибо — настроим Veai под ваши задачи.</p>
+        <pre id="success-data" class="success__data"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
